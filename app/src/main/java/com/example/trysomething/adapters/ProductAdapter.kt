@@ -11,7 +11,7 @@ import com.example.trysomething.R
 import com.example.trysomething.models.Product
 
 class ProductAdapter(
-    private val products: List<Product>,
+    private var products: List<Product>,
     private val onClick: (Product) -> Unit
 ) : RecyclerView.Adapter<ProductAdapter.ProductViewHolder>() {
 
@@ -38,6 +38,11 @@ class ProductAdapter(
     }
 
     override fun getItemCount(): Int = products.size
+    
+    fun updateProducts(newProducts: List<Product>) {
+        products = newProducts
+        notifyDataSetChanged()
+    }
 }
 
 

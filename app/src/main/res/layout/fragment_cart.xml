@@ -2,14 +2,17 @@
     android:orientation="vertical"
     android:padding="16dp"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="@color/background_light">
 
     <TextView
-        android:text="Your Cart"
-        android:textSize="22sp"
+        android:text="🛒 Your Cart"
+        android:textColor="@color/primary_green"
+        android:textSize="24sp"
         android:textStyle="bold"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"/>
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"/>
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvCartItems"
@@ -19,8 +22,12 @@
 
     <Button
         android:id="@+id/btnCheckout"
-        android:text="Proceed to Checkout"
+        android:text="🛒 Proceed to Checkout"
+        android:backgroundTint="@color/primary_green"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"/>
+        android:layout_height="56dp"
+        android:layout_marginTop="16dp"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:textColor="@color/white"/>
 </LinearLayout>

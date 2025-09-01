@@ -1,6 +1,7 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="@color/background_light">
 
     <LinearLayout
         android:orientation="vertical"
@@ -9,50 +10,92 @@
         android:layout_height="wrap_content">
 
         <TextView
-            android:text="Checkout"
-            android:textSize="22sp"
+            android:text="💳 Checkout"
+            android:textSize="24sp"
             android:textStyle="bold"
+            android:textColor="@color/primary_green"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"/>
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"/>
 
         <!-- Delivery Address -->
+        <TextView
+            android:text="📍 Delivery Address"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="@color/text_primary"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="8dp"/>
+
         <EditText
             android:id="@+id/etAddress"
-            android:hint="Enter delivery address"
+            android:hint="Enter your complete delivery address"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"/>
+            android:padding="12dp"
+            android:background="@drawable/search_input_background"
+            android:textColor="@color/text_primary"
+            android:textColorHint="@color/text_hint"
+            android:textSize="16sp"
+            android:inputType="textMultiLine"
+            android:minLines="2"/>
 
         <!-- Payment Options -->
+        <TextView
+            android:text="💳 Payment Method"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="@color/text_primary"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:layout_marginBottom="8dp"/>
+
         <RadioGroup
             android:id="@+id/rgPayment"
             android:orientation="vertical"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp">
+            android:layout_marginTop="8dp"
+            android:background="@drawable/search_input_background"
+            android:padding="16dp">
 
             <RadioButton
                 android:id="@+id/rbUPI"
-                android:text="UPI"
+                android:text="📱 UPI Payment"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"/>
+                android:layout_height="wrap_content"
+                android:textColor="@color/text_primary"
+                android:textSize="16sp"
+                android:layout_marginBottom="8dp"/>
             <RadioButton
                 android:id="@+id/rbCard"
-                android:text="Card"
+                android:text="💳 Credit/Debit Card"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"/>
+                android:layout_height="wrap_content"
+                android:textColor="@color/text_primary"
+                android:textSize="16sp"
+                android:layout_marginBottom="8dp"/>
             <RadioButton
                 android:id="@+id/rbCOD"
-                android:text="Cash on Delivery"
+                android:text="💰 Cash on Delivery"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"/>
+                android:layout_height="wrap_content"
+                android:textColor="@color/text_primary"
+                android:textSize="16sp"/>
         </RadioGroup>
 
         <Button
             android:id="@+id/btnPlaceOrder"
-            android:text="Place Order"
+            android:text="✅ Place Order"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"/>
+            android:layout_height="56dp"
+            android:layout_marginTop="24dp"
+            android:backgroundTint="@color/primary_green"
+            android:textColor="@color/white"
+            android:textSize="18sp"
+            android:textStyle="bold"/>
     </LinearLayout>
 </ScrollView>

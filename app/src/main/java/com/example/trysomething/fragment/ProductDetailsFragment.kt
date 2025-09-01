@@ -7,6 +7,7 @@ import android.view.ViewGroup
 import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
+import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -53,9 +54,13 @@ class ProductDetailsFragment : Fragment() {
         iv.load(product.imageUrl)
         tvName.text = product.name
         tvPrice.text = "₹${product.price}"
-        tvInfo.text = "Fragrance: ${product.fragrance}\nSize: ${product.size}\nColor: ${product.color}"
+        tvInfo.text =
+            "Fragrance: ${product.fragrance}\nSize: ${product.size}\nColor: ${product.color}"
 
-        btnAdd.setOnClickListener { CartRepository.add(product, qty) }
+        btnAdd.setOnClickListener { 
+            CartRepository.add(product, qty)
+            Toast.makeText(requireContext(), "✅ Added ${qty}x ${product.name} to cart!", Toast.LENGTH_SHORT).show()
+        }
 
         btnBuy.setOnClickListener {
             CartRepository.clear()
@@ -66,16 +71,39 @@ class ProductDetailsFragment : Fragment() {
                 .commit()
         }
 
-        btnMinus.setOnClickListener { if (qty > 1) { qty -= 1; tvQty.text = qty.toString() } }
+        btnMinus.setOnClickListener {
+            if (qty > 1) {
+                qty -= 1; tvQty.text = qty.toString()
+            }
+        }
         btnPlus.setOnClickListener { qty += 1; tvQty.text = qty.toString() }
 
-        // Related products (dummy)
-        rvRelated.layoutManager = LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
-        val related = listOf(
-            Product("r1", "Rose Mini", "https://picsum.photos/seed/r1/600/400", 99.0, "Rose", "Small", "Red"),
-            Product("r2", "Vanilla Cup", "https://picsum.photos/seed/r2/600/400", 129.0, "Vanilla", "Small", "Cream"),
-            Product("r3", "Ocean Votive", "https://picsum.photos/seed/r3/600/400", 149.0, "Aqua", "Small", "Blue")
-        )
+        // Related products based on current product
+        rvRelated.layoutManager =
+            LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
+        
+        val related = when {
+            product.fragrance.lowercase().contains("vanilla") -> listOf(
+                Product("r1", "Vanilla Cup", "https://picsum.photos/seed/van1/600/400", 129.0, "Vanilla", "Small", "Cream"),
+                Product("r2", "Vanilla Bean", "https://picsum.photos/seed/van2/600/400", 159.0, "Vanilla", "Medium", "White"),
+                Product("r3", "Vanilla Dream", "https://picsum.photos/seed/van3/600/400", 179.0, "Vanilla", "Large", "Cream")
+            )
+            product.fragrance.lowercase().contains("lavender") -> listOf(
+                Product("r1", "Lavender Fields", "https://picsum.photos/seed/lav1/600/400", 199.0, "Lavender", "Small", "Purple"),
+                Product("r2", "Lavender Peace", "https://picsum.photos/seed/lav2/600/400", 229.0, "Lavender", "Medium", "Lavender"),
+                Product("r3", "Lavender Bliss", "https://picsum.photos/seed/lav3/600/400", 259.0, "Lavender", "Large", "Purple")
+            )
+            product.fragrance.lowercase().contains("rose") -> listOf(
+                Product("r1", "Rose Garden", "https://picsum.photos/seed/rose1/600/400", 189.0, "Rose", "Small", "Pink"),
+                Product("r2", "Rose Petals", "https://picsum.photos/seed/rose2/600/400", 219.0, "Rose", "Medium", "Red"),
+                Product("r3", "Rose Romance", "https://picsum.photos/seed/rose3/600/400", 249.0, "Rose", "Large", "Rose")
+            )
+            else -> listOf(
+                Product("r1", "Ocean Breeze", "https://picsum.photos/seed/ocean1/600/400", 199.0, "Aqua", "Small", "Blue"),
+                Product("r2", "Sandalwood Peace", "https://picsum.photos/seed/sand1/600/400", 299.0, "Sandalwood", "Medium", "Brown"),
+                Product("r3", "Jasmine Night", "https://picsum.photos/seed/jas1/600/400", 229.0, "Jasmine", "Medium", "White")
+            )
+        }
         rvRelated.adapter = ProductAdapter(related) { rel ->
             val bundle = Bundle().apply {
                 putString("id", rel.id)
@@ -87,7 +115,9 @@ class ProductDetailsFragment : Fragment() {
                 putString("color", rel.color)
             }
             parentFragmentManager.beginTransaction()
-                .replace(R.id.fragment_container, ProductDetailsFragment().apply { arguments = bundle })
+                .replace(
+                    R.id.fragment_container,
+                    ProductDetailsFragment().apply { arguments = bundle })
                 .addToBackStack(null)
                 .commit()
         }

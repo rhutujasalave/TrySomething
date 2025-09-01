@@ -41,12 +41,15 @@ class CartFragment : Fragment() {
                 CartRepository.remove(item.product.id)
                 refreshItems()
                 recyclerView.adapter?.notifyDataSetChanged()
+                Toast.makeText(requireContext(), "✅ Removed ${item.product.name} from cart!", Toast.LENGTH_SHORT).show()
             },
             onQtyChange = { item, newQty ->
                 if (newQty <= 0) {
                     CartRepository.remove(item.product.id)
+                    Toast.makeText(requireContext(), "✅ Removed ${item.product.name} from cart!", Toast.LENGTH_SHORT).show()
                 } else {
                     CartRepository.updateQuantity(item.product.id, newQty)
+                    Toast.makeText(requireContext(), "✅ Updated ${item.product.name} quantity to $newQty", Toast.LENGTH_SHORT).show()
                 }
                 refreshItems()
                 recyclerView.adapter?.notifyDataSetChanged()
@@ -55,8 +58,15 @@ class CartFragment : Fragment() {
         recyclerView.adapter = adapter
 
         checkoutButton.setOnClickListener {
-            Toast.makeText(requireContext(), "Total: ₹${CartRepository.totalPrice()}", Toast.LENGTH_SHORT).show()
-            // TODO: Navigate to CheckoutFragment
+            if (items.isEmpty()) {
+                Toast.makeText(requireContext(), "🛒 Your cart is empty!", Toast.LENGTH_SHORT).show()
+            } else {
+                Toast.makeText(requireContext(), "Total: ₹${CartRepository.totalPrice()}", Toast.LENGTH_SHORT).show()
+                parentFragmentManager.beginTransaction()
+                    .replace(R.id.fragment_container, CheckoutFragment())
+                    .addToBackStack(null)
+                    .commit()
+            }
         }
     }
 

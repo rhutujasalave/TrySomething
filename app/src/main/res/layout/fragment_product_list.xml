@@ -2,7 +2,8 @@
     android:orientation="vertical"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:padding="16dp">
+    android:padding="16dp"
+    android:background="@color/background_light">
 
     <!-- Search Bar -->
     <EditText
@@ -11,7 +12,11 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:drawableStart="@android:drawable/ic_menu_search"
-        android:padding="8dp"/>
+        android:padding="12dp"
+        android:background="@drawable/search_input_background"
+        android:textColor="@color/text_primary"
+        android:textColorHint="@color/text_hint"
+        android:textSize="16sp"/>
 
     <!-- Categories -->
     <HorizontalScrollView
@@ -24,10 +29,54 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content">
 
-            <Button android:text="Aromatic" style="@style/Widget.AppCompat.Button.Borderless"/>
-            <Button android:text="Festival Special" style="@style/Widget.AppCompat.Button.Borderless"/>
-            <Button android:text="Decorative" style="@style/Widget.AppCompat.Button.Borderless"/>
-            <Button android:text="Customized" style="@style/Widget.AppCompat.Button.Borderless"/>
+            <Button 
+                android:id="@+id/btnAromatic"
+                android:text="🕯️ Aromatic" 
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:layout_marginEnd="8dp"
+                android:background="@drawable/category_button_background"
+                android:textColor="#E1EFE1"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"/>
+            <Button 
+                android:id="@+id/btnFestival"
+                android:text="🎉 Festival" 
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:layout_marginEnd="8dp"
+                android:background="@drawable/category_button_background"
+                android:textColor="#FF9800"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"/>
+            <Button 
+                android:id="@+id/btnDecorative"
+                android:text="✨ Decorative" 
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:layout_marginEnd="8dp"
+                android:background="@drawable/category_button_background"
+                android:textColor="#9C27B0"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"/>
+            <Button 
+                android:id="@+id/btnCustom"
+                android:text="🎨 Custom" 
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:layout_marginEnd="8dp"
+                android:background="@drawable/category_button_background"
+                android:textColor="#2196F3"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"/>
         </LinearLayout>
     </HorizontalScrollView>
 

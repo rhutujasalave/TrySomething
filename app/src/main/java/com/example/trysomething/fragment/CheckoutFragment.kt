@@ -64,22 +64,32 @@ class CheckoutFragment : Fragment() {
                 paymentMethod = method,
                 items = items,
                 totalAmount = total,
-                status = "confirmed"
+                status = "Confirmed"
             )
 
             // Save to Firestore if available
             if (db != null) {
                 db!!.collection("orders").document(orderId).set(order)
                     .addOnSuccessListener {
-                        Toast.makeText(requireContext(), "Order placed!", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(requireContext(), "✅ Order placed successfully! Order ID: ${orderId.take(8)}", Toast.LENGTH_LONG).show()
                         CartRepository.clear()
+                        // Navigate to order tracking
+                        parentFragmentManager.beginTransaction()
+                            .replace(R.id.fragment_container, OrderTrackingFragment())
+                            .addToBackStack(null)
+                            .commit()
                     }
                     .addOnFailureListener { e ->
-                        Toast.makeText(requireContext(), e.message ?: "Failed to place order", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(requireContext(), "❌ Failed to place order: ${e.message}", Toast.LENGTH_LONG).show()
                     }
             } else {
-                Toast.makeText(requireContext(), "Order placed locally: ₹$total", Toast.LENGTH_SHORT).show()
+                Toast.makeText(requireContext(), "✅ Order placed locally! Total: ₹$total", Toast.LENGTH_LONG).show()
                 CartRepository.clear()
+                // Navigate to order tracking
+                parentFragmentManager.beginTransaction()
+                    .replace(R.id.fragment_container, OrderTrackingFragment())
+                    .addToBackStack(null)
+                    .commit()
             }
         }
     }

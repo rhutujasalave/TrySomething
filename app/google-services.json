@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "243007822698",
+    "project_id": "candleapp-e9a77",
+    "storage_bucket": "candleapp-e9a77.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:243007822698:android:b48d893eb91fae85476313",
+        "android_client_info": {
+          "package_name": "com.example.trysomething"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBKur50xWtZCp-AEz0I2wSJIvtrlVexjcQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
